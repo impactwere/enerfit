@@ -5,22 +5,22 @@
   const $ = (id) => document.getElementById(id);
   const normalizar = (texto) => texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   const reglas = [
-    [/\b(precio\w*|tarifa\w*|coste\w*|cuesta\w*|cuanto\w*|pago\w*|pagar|gratis|gratuit\w*|bono\w*)\b/, () => `${G.valoracion} Los precios te los explicamos en la sesión de valoración: escríbenos.`],
+    [/\b(precio\w*|tarifa\w*|coste\w*|cuesta\w*|cuanto\w*|pago\w*|pagar|gratis|gratuit\w*|bono\w*)\b/, () => 'No tengo las tarifas confirmadas. Por WhatsApp puedes preguntar por el precio de la valoración y por el tipo de entrenamiento que te interesa.'],
     [/\b(horario\w*|hora\w*|abri\w*|abre\w*|abier\w*|cierr\w*|cerr\w*|lunes|martes|miercoles|jueves|viernes|sabado|domingo|festivo\w*|fin de semana)\b/, () => G.horario],
     [/\b(donde|direccion|ubicacion|localizacion|llegar|calle|mapa|sitio)\b/, () => `Estamos en ${G.direccion}. Puedes abrir la ubicación en Google Maps.`, 'mapa'],
     [/\b(telefono\w*|numero|llamar|llamo|contacto|contactar|whatsapp|movil)\b/, () => `Puedes llamar al ${G.telefono} o escribirnos por WhatsApp. ${G.horario}`, 'telefono'],
-    [/\b(empez\w*|empiez\w*|comenz\w*|comienz\w*|apuntar\w*|alta|reserva\w*|cita\w*|valoracion|primera|probar|prueba)\b/, () => `1. Llamas o escribes. 2. Sesión de valoración. 3. Plan a tu medida. 4. Seguimiento. ${G.valoracion} Para concretar una cita, habla con Enerfit por WhatsApp; este asistente no reserva.`],
-    [/\b(grupo\w*|colectiv\w*|amigo\w*|juntos|compan\w*)\b/, () => 'Sí, Enerfit ofrece entrenamiento en grupos reducidos. Para saber plazas, tamaño del grupo, horarios y formato exacto, pregúntanos.'],
+    [/\b(empez\w*|empiez\w*|comenz\w*|comienz\w*|apuntar\w*|alta|reserva\w*|cita\w*|valoracion|primera|probar|prueba)\b/, () => 'La primera sesión es una valoración. Dinos por WhatsApp qué te gustaría mejorar y cuándo te viene bien venir. El estudio te confirmará la disponibilidad. Desde aquí no puedo reservar.'],
+    [/\b(grupo\w*|colectiv\w*|amigo\w*|juntos|compan\w*)\b/, () => 'Puedes entrenar en un grupo reducido. Escribe al estudio con los días que te van bien y pregunta por las plazas y el tamaño del grupo.'],
     [/\b(grasa|adelgaz\w*|peso|kilos|perder|perdida)\b/, () => 'Somos especialistas en pérdida de grasa y recomposición corporal. Cuéntanos tu objetivo en la sesión de valoración. Para los detalles del plan, pregúntanos.'],
     [/\b(recomposicion|fuerza|muscul\w*|tonific\w*)\b/, () => 'La recomposición corporal y el trabajo de fuerza forman parte del enfoque de Enerfit. Pregúntanos cómo puede encajar el entrenamiento con tu objetivo.'],
     [/\b(servicio\w*|ofrece\w*|haceis|actividades|clase\w*|entren\w*|uno a uno|1 a 1)\b/, () => `${G.servicios.join(' · ')}. Para conocer los detalles de cada servicio, pregúntanos.`],
     [/\b(que es|quienes|enerfit|estudio|centro)\b/, () => G.descripcion],
-    [/^(hola|buenas|buenos dias|buenas tardes|hey|gracias|muchas gracias)$/, () => '¡Hola! Soy el asistente automático de esta propuesta de Enerfit. Puedo orientarte sobre servicios, grupos, precios, horario, ubicación y cómo empezar.']
+    [/^(hola|buenas|buenos dias|buenas tardes|hey|gracias|muchas gracias)$/, () => '¡Hola! Puedo orientarte sobre el entrenamiento personal, los grupos y cómo llegar al estudio.']
   ];
   function responder(texto) {
     const consulta = normalizar(texto);
     const regla = reglas.find(([patron]) => patron.test(consulta));
-    return regla ? { texto: regla[1](), enlace: regla[2] } : { texto: 'Ese dato está por confirmar: pregúntanos por WhatsApp. Puedo ayudarte con qué es Enerfit, servicios, grupos, pérdida de grasa, precios, horario, dirección, teléfono y cómo empezar.' };
+    return regla ? { texto: regla[1](), enlace: regla[2] } : { texto: 'Ese dato lo tiene que confirmar el estudio. Escríbenos por WhatsApp o pregúntame por los grupos, la ubicación o la primera sesión.' };
   }
   function agregar(texto, yo = false, enlace) {
     const mensaje = document.createElement('div'); mensaje.className = `cm ${yo ? 'yo' : 'el'}`;
@@ -48,7 +48,7 @@
     $('chat').hidden = false; document.body.classList.add('chat-abierto');
     $('chatFlotante').setAttribute('aria-expanded', 'true');
     fondo.forEach((el) => { el.inert = true; });
-    if (!$('chatMsgs').children.length) agregar('¡Hola! Soy el asistente de esta propuesta de Enerfit. ¿Qué quieres saber? Puedes preguntar por servicios, grupos, precios, horario o cómo empezar.');
+    if (!$('chatMsgs').children.length) agregar('¡Hola! ¿Te apetece entrenar a tu aire con un entrenador o prefieres un grupo pequeño? También puedo ayudarte a preparar tu primera visita.');
     $('chatCerrar').focus();
   }
   function cerrar() {
