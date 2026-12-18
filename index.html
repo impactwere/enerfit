@@ -165,7 +165,7 @@
         </div>
       </div>
       <div class="mapa">
-        <iframe title="Mapa: Enerfit, Calle la Barca 3, Guadalajara" src="https://www.google.com/maps?q=Calle%20la%20Barca%203%2C%2019005%20Guadalajara&amp;output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <div class="mapa-consent" data-mapa="https://www.google.com/maps?q=Calle%20la%20Barca%203%2C%2019005%20Guadalajara&amp;output=embed" data-titulo="Mapa: Enerfit, Calle la Barca 3, Guadalajara" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:260px;padding:20px;text-align:center;background:rgba(127,127,127,.12);border-radius:12px"><p style="margin:0;max-width:30em">El mapa lo muestra Google, que puede guardar cookies y conocer tu IP. Solo se carga si lo pides.</p><button type="button" class="btn" data-ver-mapa>Ver el mapa</button></div>
       </div>
     </div>
   </section>
@@ -174,7 +174,7 @@
 <footer class="pie">
   <div class="wrap pie-in">
     <a class="logo" href="#inicio" aria-label="Enerfit, volver arriba"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 29 15 9 18 27 28 15 24 35 36 23" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Enerfit</span></a>
-    <p>Propuesta de ImpactWere para Enerfit. No es la web oficial. Fotos orientativas generadas hasta tener las del estudio.</p>
+    <p>Propuesta de ImpactWere para Enerfit. No es la web oficial. Fotos orientativas generadas hasta tener las del estudio. · <a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Almacenamiento</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a></p>
     <a href="tel:+34624426058">624 42 60 58</a>
   </div>
 </footer>
@@ -197,5 +197,6 @@
 </div>
 <button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-controls="chat" aria-expanded="false" aria-label="Abrir el asistente de Enerfit"><span class="aviso">¿Te ayudamos?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3l5-3h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z" fill="currentColor"/></svg></button>
 <script src="js/datos-gym.js"></script><script src="js/sitio.js"></script><script src="js/asistente.js"></script>
+<script>/* mapa de Google solo si la persona lo pide (consentimiento: LSSI art. 22.2) */document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ver-mapa]");if(!b)return;var c=b.closest(".mapa-consent"),f=document.createElement("iframe");f.src=c.dataset.mapa;f.title=c.dataset.titulo;f.loading="lazy";f.referrerPolicy="no-referrer";f.style.cssText="width:100%;min-height:260px;border:0;border-radius:12px";c.replaceWith(f);});</script>
 </body>
 </html>
