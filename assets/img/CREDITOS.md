@@ -12,8 +12,3 @@ Las seis fotografías de interior son ilustraciones generadas con IA para esta p
 | estudio.webp | Sala de entrenamiento al atardecer |
 
 Los originales PNG se han preparado a 1920 × 1080. Las copias para la web son WebP de 1600 × 900, cada una por debajo de 250 KB.
-
-## Archivos anteriores que ya no se muestran
-
-- `estiramientos.webp` procede de [Male Fitness, Direct Media](https://stocksnap.io/photo/male-fitness-SZDBICWQLL), CC0 1.0.
-- `material.webp` procede de [Weights Dumbbells, Skitter Photo](https://stocksnap.io/photo/weights-dumbbells-QP7WI19WFG), CC0 1.0.

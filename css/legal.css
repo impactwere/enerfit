@@ -1,0 +1,32 @@
+/* Páginas sueltas (privacidad y 404), con los colores y letras de la web */
+:root{--tinta:#0b1012;--panel:#121a1d;--hueso:#f2efe9;--gris:#9aa7ab;--linea:rgba(255,255,255,.12);--turquesa:#22c3c3;--display:"Archivo","Arial Narrow",sans-serif;--texto:"Manrope",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--tinta);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.65 var(--texto);color:var(--hueso);background:var(--tinta);-webkit-font-smoothing:antialiased}
+a{color:var(--turquesa);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px;border-radius:4px}
+.aviso{margin:0;padding:8px 16px;text-align:center;font-size:13.5px;background:#061416;color:#bfe9ea}
+.aviso a{color:#fff}
+main{width:min(100% - 40px,760px);margin:0 auto;padding:56px 0 88px}
+.marca{display:inline-flex;align-items:center;gap:10px;color:var(--hueso);text-decoration:none;font:900 20px/1 var(--display);font-stretch:125%;text-transform:uppercase;margin-bottom:40px}
+.marca svg{width:34px;height:34px;color:var(--turquesa)}
+h1,h2{font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px);margin:0 0 16px}
+h2{font-size:clamp(20px,2.4vw,24px);font-stretch:112%;margin:44px 0 10px}
+p,li{color:#d6dcdd}
+strong{color:var(--hueso)}
+ul{padding-left:20px}
+.tabla{overflow-x:auto;border:1px solid var(--linea);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:700;color:var(--hueso);background:#16211f}
+code{font-size:.92em;color:var(--turquesa)}
+.pie{margin-top:48px;color:var(--gris);font-size:14.5px}
+.error{min-height:100svh;display:grid;place-content:center;text-align:center;padding:40px 0}
+.error .cifra{font:900 clamp(110px,26vw,220px)/.9 var(--display);font-stretch:125%;color:var(--turquesa);margin:0 0 12px}
+.error p{margin:0 auto 8px;max-width:34ch}
+.botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--turquesa);color:#062124;font-weight:800;text-decoration:none}
+.btn.linea{background:transparent;color:var(--hueso);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.btn:hover{filter:brightness(1.08)}

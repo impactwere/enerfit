@@ -55,7 +55,7 @@ em{font-style:normal;color:var(--turquesa)}
 .nota-google{min-height:44px;display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--linea);text-decoration:none;font-size:14.5px;transition:background .2s,transform .2s}
 .nota-google:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 .nota-google .estrellas{color:#ffc53d;letter-spacing:2px}.nota-google span:last-child{color:var(--gris)}
-.entra{animation:sube .9s var(--sale) both;animation-delay:calc(var(--d,0)*110ms + 150ms)}
+.entra{animation:sube .9s var(--sale) both;animation-delay:calc(var(--d,0)*110ms + 150ms)}.d1{--d:1}.d2{--d:2}.d3{--d:3}.d4{--d:4}.d1{--d:1}.d2{--d:2}.d3{--d:3}.d4{--d:4}
 @keyframes sube{from{opacity:0;transform:translateY(26px)}}
 
 /* cinta */
@@ -112,14 +112,14 @@ em{font-style:normal;color:var(--turquesa)}
 .datos{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin:40px 0 0}
 .datos dt{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gris-osc)}
 .datos dd{margin:6px 0 0;font-weight:700;font-size:18px;line-height:1.4}
-.datos a,.pie-in a:last-child{display:inline-flex;align-items:center;min-height:44px}
+.datos a,.pie-in > a:last-child{display:inline-flex;align-items:center;min-height:44px}
 .datos a{text-decoration-color:var(--turquesa-texto);text-underline-offset:4px}
 .mapa{border-radius:var(--radio);overflow:hidden;min-height:420px;background:#dfe4e4}
 
 
 .pie{padding:44px 0 50px;border-top:1px solid var(--linea)}
 .pie-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;color:var(--gris);font-size:14px}
-.pie-in p{max-width:60ch}.pie-in a:last-child{font-weight:800;color:var(--hueso);text-decoration:none}
+.pie-in p{max-width:60ch}.pie-in p a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:6px}.pie-in > a:last-child{font-weight:800;color:var(--hueso);text-decoration:none}
 .barra-movil{display:none}
 
 @media(max-width:1100px){
@@ -209,4 +209,4 @@ html,body{overflow-x:clip}
 .mapa .ubicacion-local strong{font:700 clamp(1.4rem,3vw,2.1rem)/1.15 system-ui;letter-spacing:-.04em}
 .mapa .ubicacion-local small,.mapa .ubicacion-local svg{color:#dcff77}
 .mapa a.ubicacion-local:hover small,.mapa a.ubicacion-local:focus-visible small{text-decoration:underline}
-.iw-pie-demo{padding-block:14px 26px;font-size:.88rem;line-height:1.55}.iw-pie-demo a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+

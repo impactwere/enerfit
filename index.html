@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Enerfit · Entrenamiento personal en Guadalajara</title>
   <meta name="description" content="Propuesta de web para Enerfit: entrenamiento personal y en grupos reducidos, pérdida de grasa y recomposición corporal en Calle la Barca, 3, Guadalajara. No es la web oficial.">
@@ -50,14 +52,14 @@
       <img class="portada-foto" src="assets/img/portada.webp" alt="Una mujer hace una sentadilla con pesa rusa mientras el entrenador le indica cómo colocar la espalda" width="1600" height="900" fetchpriority="high">
     </div>
     <div class="wrap portada-in">
-      <p class="ceja entra" style="--d:0">Entrenamiento personal en Guadalajara</p>
-      <h1 id="t-portada" class="entra" style="--d:1">Gana <br>fuerza.<em>Repetición a repetición.</em></h1>
-      <p class="portada-txt entra" style="--d:2">¿Qué peso uso? ¿Lo hago bien? Tu entrenador te guía en cada ejercicio, a solas o en grupo.</p>
-      <div class="portada-acc entra" style="--d:3">
+      <p class="ceja entra d0">Entrenamiento personal en Guadalajara</p>
+      <h1 id="t-portada" class="entra d1">Gana <br>fuerza.<em>Repetición a repetición.</em></h1>
+      <p class="portada-txt entra d2">¿Qué peso uso? ¿Lo hago bien? Tu entrenador te guía en cada ejercicio, a solas o en grupo.</p>
+      <div class="portada-acc entra d3">
         <a class="btn btn-acento" data-whatsapp data-consulta="Hola, me gustaría saber cómo es la primera valoración y qué precio tiene." href="https://wa.me/34624426058" target="_blank" rel="noopener noreferrer">Pedir una valoración <span aria-hidden="true">↗</span></a>
         <a class="btn btn-linea" href="#metodo">Cómo empezar</a>
       </div>
-      <a class="nota-google entra" style="--d:4" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer">
+      <a class="nota-google entra d4" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer">
         <span class="estrellas" aria-hidden="true">★★★★★</span><b>5,0 en Google</b><span>21 reseñas</span>
       </a>
     </div>
@@ -172,10 +174,9 @@
 <footer class="pie">
   <div class="wrap pie-in">
     <a class="logo" href="#inicio" aria-label="Enerfit, volver arriba"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 29 15 9 18 27 28 15 24 35 36 23" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Enerfit</span></a>
-    <p>Propuesta de ImpactWere para Enerfit. No es la web oficial. Fotos orientativas generadas hasta tener las del estudio. · <a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Almacenamiento</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a></p>
+    <p>Propuesta de ImpactWere para Enerfit. No es la web oficial. Fotos orientativas generadas con inteligencia artificial hasta tener las del estudio. · <a href="privacidad.html">Privacidad y créditos</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a></p>
     <a href="tel:+34624426058">624 42 60 58</a>
   </div>
-  <div class="wrap iw-pie-demo">Demo no oficial de ImpactWere. Usa datos inventados. <a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Almacenamiento</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a> · Letras Archivo y Manrope (<a href="fuentes-web/archivo-OFL.txt">OFL</a>, <a href="fuentes-web/manrope-OFL.txt">OFL</a>)</div>
   </footer>
 
 <nav class="barra-movil" aria-label="Contacto rápido">
@@ -194,7 +195,7 @@
     <p class="chat-nota">La conversación se queda en esta página y se borra al salir.</p>
   </div>
 </div>
-<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-controls="chat" aria-expanded="false" aria-label="Abrir el asistente de Enerfit"><span class="aviso">¿Te ayudamos?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3l5-3h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z" fill="currentColor"/></svg></button>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-controls="chat" aria-expanded="false" aria-label="¿Te ayudamos? Abrir el asistente de Enerfit"><span class="aviso">¿Te ayudamos?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3l5-3h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z" fill="currentColor"/></svg></button>
 <script src="js/datos-gym.js"></script><script src="js/sitio.js"></script><script src="js/asistente.js"></script>
 
 </body>

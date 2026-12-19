@@ -4,14 +4,14 @@ Prototipo de ImpactWere para un estudio de entrenamiento personal de Guadalajara
 
 ## Cómo cambiarla
 
-- `index.html`: contenido, metadatos, JSON-LD, mapa y enlaces de contacto.
+- `index.html`: contenido, metadatos, política de seguridad (CSP) y enlaces de contacto. `privacidad.html` (privacidad, asistente y créditos) y `404.html` usan `css/legal.css`.
 - `js/datos-gym.js`: datos compartidos por el sitio y el asistente. Al cambiar dirección o teléfono, actualiza también el HTML y su JSON-LD.
 - `css/sitio.css`: diseño oscuro y deportivo (tinta, turquesa de la marca y hueso; Archivo expandida para titulares y Manrope para texto), página continua con portada a pantalla completa, cinta de servicios, tarjetas con foto, método en 4 pasos, el estudio, valoración de Google y contacto con mapa; barra de llamar/WhatsApp en móvil. `css/chat.css`: ventana y burbuja del asistente.
 - `js/sitio.js`: enlaces de WhatsApp y mapa, menú móvil y cabecera sólida al bajar. `js/asistente.js`: respuestas locales por palabras clave; no guarda ni envía conversaciones ni hace reservas.
 - `assets/img/` contiene seis imágenes orientativas generadas, en WebP de 1600 × 900 y menos de 250 KB. La procedencia se documenta en `assets/img/CREDITOS.md`.
 - `assets/marca/`: marca de texto y trazo SVG provisional. Sustituir por el logotipo autorizado del negocio.
 
-Google Fonts y el mapa requieren conexión. El texto y el asistente funcionan localmente. Los enlaces de WhatsApp preparan una consulta según el servicio elegido. Solo el visitante puede enviarla. La valoración facilitada es «5,0 en Google · 21 reseñas», sin testimonios inventados. La propuesta lleva `noindex, nofollow`.
+Letras, imágenes y scripts se sirven desde la propia web; Google Maps y WhatsApp solo se abren al pulsarlos. El texto y el asistente funcionan localmente. Los enlaces de WhatsApp preparan una consulta según el servicio elegido. Solo el visitante puede enviarla. La valoración facilitada es «5,0 en Google · 21 reseñas», sin testimonios inventados. La propuesta lleva `noindex, nofollow`.
 
 ## Comprobaciones
 
