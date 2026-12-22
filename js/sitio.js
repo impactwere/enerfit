@@ -23,5 +23,18 @@
   addEventListener('resize', () => { if (innerWidth > 1100) ponMenu(false); });
   const solida = () => cab.classList.toggle('solida', scrollY > 40);
   addEventListener('scroll', solida, { passive: true }); solida();
+  /* el disco de «¿Por dónde empiezo?» rueda por el suelo a la vez que bajas la página; cada paso se enciende cuando lo alcanza */
+  const suelo = $('suelo'), pasos = [...document.querySelectorAll('#pasos li')];
+  if (suelo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('rueda-lista'); let pide = 0;
+    const rueda = () => {
+      pide = 0; const b = suelo.getBoundingClientRect(), estrecho = innerWidth <= 1060, d = estrecho ? 80 : 104;
+      const fin = estrecho ? pasos[3].getBoundingClientRect().bottom - b.top : 0;   // en el móvil acompaña a la lista entera
+      const av = Math.max(0, Math.min(1, (innerHeight * 0.9 - b.bottom) / (innerHeight * 0.5 + fin * 0.6)));
+      suelo.style.setProperty('--av', av.toFixed(4)); suelo.style.setProperty('--giros', `${((b.width - d) / (Math.PI * d) * 360).toFixed(0)}deg`);
+      pasos.forEach((li, i) => li.classList.toggle('llega', av >= i / 4 - 0.001 && av > 0.01));
+    };
+    addEventListener('scroll', () => { pide = pide || requestAnimationFrame(rueda); }, { passive: true }); addEventListener('resize', rueda); rueda();
+  }
   window.ENERFIT_UI = Object.freeze({ cerrarMenu: () => ponMenu(false) });
 })();

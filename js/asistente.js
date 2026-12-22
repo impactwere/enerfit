@@ -29,12 +29,12 @@
       if (enlace) {
         const extra = document.createElement('a'); extra.className = 'cm-enlace';
         extra.href = enlace === 'mapa' ? G.mapa : G.telefonoEnlace;
-        extra.textContent = enlace === 'mapa' ? 'Ver en Google Maps ↗' : `Llamar al ${G.telefono}`;
+        extra.textContent = enlace === 'mapa' ? 'Ver en Google Maps' : `Llamar al ${G.telefono}`;
         if (enlace === 'mapa') { extra.target = '_blank'; extra.rel = 'noopener noreferrer'; }
         mensaje.append(extra);
       }
       const wa = document.createElement('a'); wa.className = 'cm-wa'; wa.href = G.whatsapp;
-      wa.target = '_blank'; wa.rel = 'noopener noreferrer'; wa.textContent = 'Escribir por WhatsApp ↗'; mensaje.append(wa);
+      wa.target = '_blank'; wa.rel = 'noopener noreferrer'; wa.textContent = 'Escribir por WhatsApp'; mensaje.append(wa);
     }
     $('chatMsgs').append(mensaje);
     while ($('chatMsgs').children.length > 61) $('chatMsgs').firstElementChild.remove();

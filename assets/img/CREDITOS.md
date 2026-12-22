@@ -1,14 +1,24 @@
 # Imágenes de la propuesta de Enerfit
 
-Las seis fotografías de interior son ilustraciones generadas con IA para esta propuesta de ImpactWere. No representan al equipo, a sus clientes ni al local real. Se sustituirán por material autorizado del estudio.
+Todas las fotografías son imágenes generadas con IA para esta propuesta de ImpactWere. No representan al equipo, a sus clientes ni al local real. Se sustituirán por material autorizado del estudio.
 
-| Archivo | Escena |
-| --- | --- |
-| portada.webp | Sentadilla con pesa rusa y corrección de postura |
-| personal.webp | Remo con mancuerna, también en «Cómo empezar» |
-| grupo.webp | Entrenamiento en grupo reducido |
-| valoracion.webp | Medición de cintura |
-| fuerza.webp | Agarre de una barra |
-| estudio.webp | Sala de entrenamiento al atardecer |
+## En uso
 
-Los originales PNG se han preparado a 1920 × 1080. Las copias para la web son WebP de 1600 × 900, cada una por debajo de 250 KB.
+| Archivo | Escena | Origen |
+| --- | --- | --- |
+| manos.webp | Dos manos con tiza sobre una barra, recortadas (1536 × 720, con transparencia) | GPT (OpenAI) + recorte propio |
+| sala.webp | Fondo desenfocado de la portada (1152 × 768) | GPT (OpenAI), la misma escena que las manos |
+| estudio-luz.webp | Rack con una barra vacía (1536 × 1024). `js/carga.js` coloca los discos con sus medidas | GPT (OpenAI) |
+| uno-a-uno-luz.webp | Entrenadora corrigiendo un peso muerto (1000 × 1500) | GPT (OpenAI) |
+| grupo-luz.webp | Grupo reducido (1536 × 1024) | GPT (OpenAI) |
+| valoracion-luz.webp | Charla de valoración (1000 × 1500) | GPT (OpenAI) |
+
+Los originales están en `Proyectos/Enerfit/Imágenes/gpt/luz/` de la carpeta de trabajo. Cada copia para la web pesa menos de 250 KB.
+
+## De la versión anterior, sin uso en la página
+
+portada.webp, personal.webp, grupo.webp, valoracion.webp, fuerza.webp y estudio.webp (1600 × 900, también generadas con IA).
+
+## Dibujados con código
+
+Los discos de colores, el disco que rueda y las cintas son SVG y CSS propios.

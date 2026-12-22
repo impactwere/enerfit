@@ -52,7 +52,7 @@ function medidasWebP(b) {
 function revisaEnerfit(pag, cuerpo, noindex) {
   if (!noindex || !/no es la web oficial/i.test(texto(cuerpo))) mal(pag, 'la propuesta debe ser noindex y avisar de que no es oficial');
   const destinos = ids(pag);
-  for (const id of ['menu', 'menuBoton', 'inicio', 'entrenamiento', 'metodo', 'estudio', 'opiniones', 'contacto', 'chat', 'chatFlotante', 'chatCerrar', 'chatForm', 'chatTexto', 'chatMsgs', 'chatAviso']) {
+  for (const id of ['menu', 'menuBoton', 'inicio', 'escena', 'repite', 'cuenta', 'carga', 'cargaPanel', 'discos', 'kilos', 'entrenamiento', 'metodo', 'contacto', 'chat', 'chatFlotante', 'chatCerrar', 'chatForm', 'chatTexto', 'chatMsgs', 'chatAviso']) {
     if (!destinos.has(id)) mal(pag, 'falta #' + id);
   }
   for (const e of etiquetas(cuerpo, 'button')) {
@@ -72,24 +72,24 @@ function revisaEnerfit(pag, cuerpo, noindex) {
       if (!correcta) mal(pag, 'revisa ' + tipo + ' en ' + url);
     }
   }
-  if (enlaces.filter((a) => atributo(a, 'class') === 'tarjeta' && tiene(a, 'data-whatsapp')).length !== 4) mal(pag, 'se esperan cuatro tarjetas con consulta por WhatsApp');
-  const fotos = etiquetas(cuerpo, 'img');
-  const usadas = new Set(fotos.map((e) => atributo(e, 'src')));
-  for (const nombre of ['portada', 'personal', 'grupo', 'valoracion', 'fuerza', 'estudio']) {
-    if (!usadas.has('assets/img/' + nombre + '.webp')) mal(pag, 'falta la foto de ' + nombre);
-  }
+  // «Quiero entrenar en grupo» y parecidos dejan puesta esa respuesta: tiene que existir en js/carga.js
+  const carga = lee('js/carga.js');
+  for (const e of enlaces.filter((x) => tiene(x, 'data-carga'))) if (!carga.includes("id: '" + atributo(e, 'data-carga').split(':')[0] + "'")) mal(pag, 'data-carga sin pregunta: ' + atributo(e, 'data-carga'));
+  // fotos: cada una con sus medidas reales y ligera. Las de adorno (la portada, cuyo texto es el titular) llevan alt vacío.
+  const FOTOS = { sala: 'adorno', manos: 'adorno', 'estudio-luz': 'foto', 'uno-a-uno-luz': 'foto', 'grupo-luz': 'foto', 'valoracion-luz': 'foto' };
+  const fotos = etiquetas(cuerpo, 'img'), usadas = new Set(fotos.map((e) => atributo(e, 'src')));
+  for (const nombre in FOTOS) if (!usadas.has('assets/img/' + nombre + '.webp')) mal(pag, 'falta la foto de ' + nombre);
   for (const e of fotos) {
-    const src = atributo(e, 'src') || '';
-    if (!/^assets\/img\/[\w-]+\.webp$/.test(src)) { mal(pag, 'foto fuera de assets/img o sin convertir a WebP'); continue; }
-    if (!atributo(e, 'alt')?.trim()) mal(pag, src + ' sin descripción');
-    if (atributo(e, 'width') !== '1600' || atributo(e, 'height') !== '900') mal(pag, src + ' sin medidas de 1600 × 900');
-    const portada = src.endsWith('/portada.webp');
-    if (portada ? atributo(e, 'loading') === 'lazy' || atributo(e, 'fetchpriority') !== 'high' : atributo(e, 'loading') !== 'lazy') mal(pag, 'revisa la prioridad de ' + src);
+    const src = atributo(e, 'src') || '', nombre = src.match(/^assets\/img\/([\w-]+)\.webp$/)?.[1];
+    if (!nombre || !FOTOS[nombre]) { mal(pag, 'foto que no está en la lista o sin convertir a WebP: ' + src); continue; }
+    const adorno = FOTOS[nombre] === 'adorno';
+    if (adorno ? atributo(e, 'alt') !== '' : !atributo(e, 'alt')?.trim()) mal(pag, src + (adorno ? ' es de adorno: alt vacío' : ' sin descripción'));
+    if (adorno ? atributo(e, 'loading') === 'lazy' : atributo(e, 'loading') !== 'lazy') mal(pag, 'revisa la prioridad de ' + src);
     const ruta = path.join(RAIZ, src);
     if (!fs.existsSync(ruta) || !fs.statSync(ruta).isFile()) { mal(pag, src + ' no existe'); continue; }
-    if (fs.statSync(ruta).size >= PESO_MAX.img) { mal(pag, src + ' debe pesar menos de 250 KB'); continue; }
+    if (fs.statSync(ruta).size >= PESO_MAX.img) mal(pag, src + ' debe pesar menos de 250 KB');
     const medidas = medidasWebP(fs.readFileSync(ruta));
-    if (!medidas || medidas[0] !== 1600 || medidas[1] !== 900) mal(pag, src + ' no es un WebP de 1600 × 900');
+    if (!medidas || medidas.join() !== atributo(e, 'width') + ',' + atributo(e, 'height')) mal(pag, src + ': las medidas del HTML no son las del archivo (' + medidas + ')');
   }
 }
 
