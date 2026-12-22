@@ -52,7 +52,7 @@ function medidasWebP(b) {
 function revisaEnerfit(pag, cuerpo, noindex) {
   if (!noindex || !/no es la web oficial/i.test(texto(cuerpo))) mal(pag, 'la propuesta debe ser noindex y avisar de que no es oficial');
   const destinos = ids(pag);
-  for (const id of ['menu', 'menuBoton', 'inicio', 'escena', 'repite', 'cuenta', 'carga', 'cargaPanel', 'discos', 'kilos', 'entrenamiento', 'metodo', 'contacto', 'chat', 'chatFlotante', 'chatCerrar', 'chatForm', 'chatTexto', 'chatMsgs', 'chatAviso']) {
+  for (const id of ['menu', 'menuBoton', 'inicio', 'carga', 'cargaPanel', 'discos', 'kilos', 'entrenamiento', 'metodo', 'metasFoto', 'estudio', 'opiniones', 'contacto', 'chat', 'chatFlotante', 'chatCerrar', 'chatForm', 'chatTexto', 'chatMsgs', 'chatAviso']) {
     if (!destinos.has(id)) mal(pag, 'falta #' + id);
   }
   for (const e of etiquetas(cuerpo, 'button')) {
@@ -75,16 +75,18 @@ function revisaEnerfit(pag, cuerpo, noindex) {
   // «Quiero entrenar en grupo» y parecidos dejan puesta esa respuesta: tiene que existir en js/carga.js
   const carga = lee('js/carga.js');
   for (const e of enlaces.filter((x) => tiene(x, 'data-carga'))) if (!carga.includes("id: '" + atributo(e, 'data-carga').split(':')[0] + "'")) mal(pag, 'data-carga sin pregunta: ' + atributo(e, 'data-carga'));
-  // fotos: cada una con sus medidas reales y ligera. Las de adorno (la portada, cuyo texto es el titular) llevan alt vacío.
-  const FOTOS = { sala: 'adorno', manos: 'adorno', 'estudio-luz': 'foto', 'uno-a-uno-luz': 'foto', 'grupo-luz': 'foto', 'valoracion-luz': 'foto' };
+  // fotos: cada una con sus medidas reales y ligera. Las del bloque aria-hidden de «¿Qué quieres conseguir?»
+  // y el recorte de la portada repiten una foto que ya está descrita: alt vacío. Solo la portada se carga la primera.
+  const FOTOS = { portada: 'foto', 'portada-gente': 'adorno', personal: 'foto', grupo: 'foto', valoracion: 'foto', fuerza: 'foto', estudio: 'foto' }, PRIMERAS = ['portada', 'portada-gente'], repetida = (e) => atributo(e, 'alt') === '';
   const fotos = etiquetas(cuerpo, 'img'), usadas = new Set(fotos.map((e) => atributo(e, 'src')));
   for (const nombre in FOTOS) if (!usadas.has('assets/img/' + nombre + '.webp')) mal(pag, 'falta la foto de ' + nombre);
+  for (const nombre in FOTOS) if (FOTOS[nombre] === 'foto' && !fotos.some((e) => atributo(e, 'src') === 'assets/img/' + nombre + '.webp' && atributo(e, 'alt')?.trim())) mal(pag, 'nadie describe la foto de ' + nombre);
   for (const e of fotos) {
     const src = atributo(e, 'src') || '', nombre = src.match(/^assets\/img\/([\w-]+)\.webp$/)?.[1];
     if (!nombre || !FOTOS[nombre]) { mal(pag, 'foto que no está en la lista o sin convertir a WebP: ' + src); continue; }
-    const adorno = FOTOS[nombre] === 'adorno';
-    if (adorno ? atributo(e, 'alt') !== '' : !atributo(e, 'alt')?.trim()) mal(pag, src + (adorno ? ' es de adorno: alt vacío' : ' sin descripción'));
-    if (adorno ? atributo(e, 'loading') === 'lazy' : atributo(e, 'loading') !== 'lazy') mal(pag, 'revisa la prioridad de ' + src);
+    const primera = PRIMERAS.includes(nombre);
+    if (FOTOS[nombre] === 'adorno' && !repetida(e)) mal(pag, src + ' es de adorno: alt vacío');
+    if (primera ? atributo(e, 'loading') === 'lazy' : atributo(e, 'loading') !== 'lazy') mal(pag, 'revisa la prioridad de ' + src);
     const ruta = path.join(RAIZ, src);
     if (!fs.existsSync(ruta) || !fs.statSync(ruta).isFile()) { mal(pag, src + ' no existe'); continue; }
     if (fs.statSync(ruta).size >= PESO_MAX.img) mal(pag, src + ' debe pesar menos de 250 KB');

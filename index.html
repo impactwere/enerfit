@@ -8,17 +8,17 @@
   <title>Enerfit · Entrenamiento personal en Guadalajara</title>
   <meta name="description" content="Propuesta de web para Enerfit: entrenamiento personal y en grupos reducidos, pérdida de grasa y recomposición corporal en Calle la Barca, 3, Guadalajara. No es la web oficial.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#ECEBE8">
+  <meta name="theme-color" content="#0b1012">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Enerfit · Propuesta de ImpactWere">
   <meta property="og:title" content="Enerfit · Entrenamiento personal en Guadalajara">
   <meta property="og:description" content="Entrenamiento personal y grupos reducidos. Especialistas en pérdida de grasa y recomposición corporal. Propuesta de ImpactWere; no es la web oficial.">
-  <meta property="og:image" content="assets/img/uno-a-uno-luz.webp">
-  <meta property="og:image:alt" content="Una entrenadora corrige la postura de un hombre durante un peso muerto">
+  <meta property="og:image" content="assets/img/portada.webp">
+  <meta property="og:image:alt" content="Un entrenador corrige la sentadilla de una mujer en un estudio de entrenamiento">
   <link rel="icon" href="assets/marca/icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fuentes-web/letras-b7127df888.css">
-  <link rel="preload" as="image" href="assets/img/manos.webp">
+  <link rel="preload" as="image" href="assets/img/portada.webp">
   <link rel="preload" as="font" type="font/woff2" href="fuentes-web/archivo-latin-4c18bbf2.woff2" crossorigin>
   <link rel="stylesheet" href="css/sitio.css">
   <link rel="stylesheet" href="css/chat.css">
@@ -35,48 +35,84 @@
       <span>Enerfit</span>
     </a>
     <nav class="nav" id="menu" aria-label="Principal">
-      <a href="#carga">Carga la barra</a>
-      <a href="#entrenamiento">Cómo entrenamos</a>
+      <a href="#entrenamiento">Entrenamiento</a>
       <a href="#metodo">Cómo empezar</a>
+      <a href="#estudio">El estudio</a>
+      <a href="#opiniones">Opiniones</a>
       <a href="#contacto">Contacto</a>
-      <a class="btn btn-tinta nav-cta" data-whatsapp href="https://wa.me/34624426058" target="_blank" rel="noopener noreferrer">Escríbenos</a>
+      <a class="btn btn-claro nav-cta" data-whatsapp href="https://wa.me/34624426058" target="_blank" rel="noopener noreferrer">Escríbenos</a>
     </nav>
     <button class="menu-boton" id="menuBoton" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú"><i></i><i></i></button>
   </div>
 </header>
 
 <main id="contenido">
-  <!-- Dos manos con tiza levantan la palabra FUERZA. Mantener pulsado = subir la barra; soltar = una repetición (js/barra.js) -->
+  <!-- La palabra va entre dos capas de la misma foto: detrás de las personas (portada-gente.webp) y delante de la pared -->
   <section class="portada" id="inicio" aria-labelledby="t-portada">
-    <div class="escena" id="escena">
-      <img class="sala" src="assets/img/sala.webp" alt="" width="1152" height="768">
-      <div class="levanta" id="levanta">
-        <h1 id="t-portada" aria-label="Gana fuerza"><span class="gana" aria-hidden="true"><span class="l g-0">G</span><span class="l g-1">A</span><span class="l g-2">N</span><span class="l g-3">A</span></span><span class="fuerza" aria-hidden="true"><span class="l f-0">F</span><span class="l f-1">U</span><span class="l f-2">E</span><span class="l f-3">R</span><span class="l f-4">Z</span><span class="l f-5">A</span></span></h1>
-        <img class="manos" src="assets/img/manos.webp" alt="" width="1536" height="720" fetchpriority="high" draggable="false">
-        <div class="tiras" id="tiras" aria-hidden="true"></div>
-      </div>
-      <canvas class="tiza" id="tiza" aria-hidden="true"></canvas>
-    </div>
+    <img class="portada-foto" src="assets/img/portada.webp" alt="Una mujer hace una sentadilla con pesa rusa mientras el entrenador le indica cómo colocar la espalda" width="1600" height="900" fetchpriority="high">
     <div class="wrap portada-in">
-      <p class="portada-txt">¿Qué peso uso? ¿Lo hago bien? Un entrenador te guía en cada repetición, a solas o en grupo reducido. En Guadalajara.</p>
+      <h1 id="t-portada"><span class="gana">Gana</span> <span class="fuerza">fuerza.</span> <em>Repetición a repetición.</em></h1>
+      <p class="portada-txt">Entrenamiento personal en Guadalajara. ¿Qué peso uso? ¿Lo hago bien? Tu entrenador te guía en cada ejercicio, a solas o en grupo.</p>
       <div class="portada-acc">
-        <div class="portada-botones"><a class="btn btn-acento" href="#carga">Pedir una valoración</a>
-        <button class="btn btn-linea" id="repite" type="button">Haz una repetición</button></div>
-        <p class="cuenta" id="cuenta" aria-live="polite">También puedes mantener pulsada la barra.</p>
+        <a class="btn btn-acento" href="#carga">Pedir una valoración</a>
+        <a class="btn btn-linea" href="#metodo">Cómo empezar</a>
+      </div>
+      <a class="nota-google" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer"><span class="estrellas" aria-hidden="true">★★★★★</span> <b>5,0 en Google</b> <span>21 reseñas</span></a>
+    </div>
+    <img class="portada-gente" src="assets/img/portada-gente.webp" alt="" width="1600" height="900">
+  </section>
+
+  <!-- En ordenador la foto se queda fija y cambia con lo que lees; en el móvil cada objetivo lleva la suya -->
+  <section class="metas" id="entrenamiento" aria-labelledby="t-metas">
+    <div class="metas-in">
+      <div class="metas-txt">
+        <div class="metas-cab">
+          <h2 id="t-metas">¿Qué quieres <em>conseguir?</em></h2>
+          <p class="sec-txt">Tal vez quieras volver a entrenar después de años o darle un empujón a tu rutina. Cuéntanos de dónde partes.</p>
+        </div>
+        <article class="meta">
+          <img src="assets/img/personal.webp" alt="Un entrenador guía a un hombre que practica el remo con mancuerna en un banco" width="1600" height="900" loading="lazy" decoding="async">
+          <h3>Entrenamiento personal 1 a 1</h3>
+          <p>Un entrenador a tu lado para ajustar la carga y corregir cada movimiento.</p>
+          <a class="enlace" href="#carga" data-carga="con:0">Quiero entrenar a solas</a>
+        </article>
+        <article class="meta">
+          <img src="assets/img/grupo.webp" alt="Cuatro adultos entrenan con pesas bajo la supervisión de un entrenador" width="1600" height="900" loading="lazy" decoding="async">
+          <h3>Grupos reducidos</h3>
+          <p>Si te cuesta ir por tu cuenta, comparte la sesión y entrena con la guía de un profesional.</p>
+          <a class="enlace" href="#carga" data-carga="con:1">Quiero entrenar en grupo</a>
+        </article>
+        <article class="meta">
+          <img src="assets/img/valoracion.webp" alt="Medición del contorno de cintura durante una valoración" width="1600" height="900" loading="lazy" decoding="async">
+          <h3>Pérdida de grasa</h3>
+          <p>Hablamos de tus hábitos y del tiempo que tienes para entrenar cada semana.</p>
+          <a class="enlace" href="#carga" data-carga="meta:0">Quiero perder grasa</a>
+        </article>
+        <article class="meta">
+          <img src="assets/img/fuerza.webp" alt="Detalle del agarre de una barra con magnesio antes de levantarla" width="1600" height="900" loading="lazy" decoding="async">
+          <h3>Recomposición corporal y fuerza</h3>
+          <p>Aprende a mover el peso con confianza y a reconocer cuándo puedes subir la carga.</p>
+          <a class="enlace" href="#carga" data-carga="meta:1">Quiero ganar fuerza</a>
+        </article>
+      </div>
+      <div class="metas-foto" id="metasFoto" aria-hidden="true">
+        <img src="assets/img/personal.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <img src="assets/img/grupo.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <img src="assets/img/valoracion.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <img src="assets/img/fuerza.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
 
-  <!-- Cada respuesta carga un disco en la barra de la foto y va escribiendo el mensaje de WhatsApp (js/carga.js) -->
+  <!-- Cada respuesta pone un disco por lado en la barra y va escribiendo el mensaje de WhatsApp (js/carga.js) -->
   <section class="carga" id="carga" aria-labelledby="t-carga">
-    <div class="carga-plano">
-      <img src="assets/img/estudio-luz.webp" alt="Un rack con una barra vacía en un estudio de entrenamiento con luz natural" width="1536" height="1024" loading="lazy" decoding="async">
-      <svg class="discos" id="discos" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false"></svg>
-      <p class="kilos" aria-live="polite"><b id="kilos">20</b> kg</p>
+    <div class="wrap carga-cab">
+      <h2 id="t-carga">Carga <em>la barra</em></h2>
+      <p class="sec-txt">Responde cuatro preguntas y el mensaje para pedir tu valoración queda escrito.</p>
     </div>
-    <div class="carga-cab">
-      <h2 id="t-carga">Carga la barra</h2>
-      <p>Responde cuatro preguntas y el mensaje para pedir tu valoración queda escrito.</p>
+    <div class="carga-plano">
+      <svg class="barra" id="discos" viewBox="0 0 2200 500" aria-hidden="true" focusable="false"></svg>
+      <p class="kilos" aria-live="polite"><b id="kilos">20</b> kg</p>
     </div>
     <div class="carga-panel" id="cargaPanel">
       <h3>Cuéntanos qué buscas</h3>
@@ -84,34 +120,13 @@
     </div>
   </section>
 
-  <section class="seccion maneras" id="entrenamiento" aria-labelledby="t-maneras">
-    <div class="wrap maneras-in">
-      <h2 id="t-maneras">¿A solas <br>o en grupo?</h2>
-      <article class="manera solo">
-        <img src="assets/img/uno-a-uno-luz.webp" alt="Una entrenadora corrige la espalda de un hombre durante un peso muerto" width="1000" height="1500" loading="lazy" decoding="async">
-        <h3>1 a 1, con tu entrenador</h3>
-        <p>Una persona a tu lado para ajustar la carga y corregir cada movimiento.</p>
-        <a class="enlace" href="#carga" data-carga="con:0">Quiero entrenar a solas</a>
-      </article>
-      <article class="manera grupo">
-        <img src="assets/img/grupo-luz.webp" alt="Tres personas entrenan con pesas mientras el entrenador corrige a una de ellas" width="1536" height="1024" loading="lazy" decoding="async">
-        <h3>En grupo reducido</h3>
-        <p>Si te cuesta ir por tu cuenta, comparte la sesión y entrena con la guía de un profesional.</p>
-        <a class="enlace" href="#carga" data-carga="con:1">Quiero entrenar en grupo</a>
-      </article>
-    </div>
-  </section>
-
   <section class="seccion metodo" id="metodo" aria-labelledby="t-metodo">
     <div class="wrap">
       <div class="metodo-cab">
-        <div>
-          <h2 id="t-metodo">¿Por dónde empiezo?</h2>
-          <p class="sec-txt">Con un «quiero volver a entrenar y no sé cómo» ya tenemos de qué hablar. La primera sesión es una valoración: tú cuentas, nosotros preguntamos.</p>
-        </div>
-        <img src="assets/img/valoracion-luz.webp" alt="Un entrenador con una libreta charla con una mujer sentados en un banco" width="1000" height="1500" loading="lazy" decoding="async">
+        <h2 id="t-metodo">¿Por dónde <em>empiezo?</em></h2>
+        <p class="sec-txt">Con un «quiero volver a entrenar y no sé por dónde empezar» ya tenemos de qué hablar.</p>
       </div>
-      <div class="suelo" id="suelo" aria-hidden="true"><svg id="rueda" viewBox="-50 -50 100 100"><circle r="49" fill="#A93028"/><circle r="49" fill="none" stroke="#7E211B" stroke-width="2"/><circle r="36" fill="none" stroke="#C8584F" stroke-width="1.5"/><circle r="19" fill="#C9CDCF"/><circle r="19" fill="none" stroke="#8D9497" stroke-width="1.5"/><circle r="6" fill="#12171A"/><path d="M-6-42h12M-6 42h12M-42-6v12M42-6v12" stroke="#F1D9D6" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+      <div class="suelo" id="suelo" aria-hidden="true"><svg id="rueda" viewBox="-50 -50 100 100"><circle r="49" fill="#22c3c3"/><circle r="48" fill="none" stroke="#0e6f73" stroke-width="2"/><circle r="36" fill="none" stroke="#7fe0df" stroke-width="1.5"/><circle r="19" fill="#C9CDCF"/><circle r="19" fill="none" stroke="#8D9497" stroke-width="1.5"/><circle r="6" fill="#0b1012"/><path d="M-6-42h12M-6 42h12M-42-6v12M42-6v12" stroke="#04191a" stroke-width="3.5" stroke-linecap="round"/></svg></div>
       <ol class="pasos" id="pasos">
         <li><h3>Cuéntanos tu idea</h3><p>Dinos qué te gustaría mejorar y qué días te vienen bien. Te confirmamos si hay hueco.</p></li>
         <li><h3>Sesión de valoración</h3><p>Hablamos de tu experiencia, de cómo te mueves y de lo que te cuesta más.</p></li>
@@ -121,16 +136,37 @@
     </div>
   </section>
 
+  <section class="estudio" id="estudio" aria-labelledby="t-estudio">
+    <img class="estudio-foto" src="assets/img/estudio.webp" alt="Interior de un estudio de fuerza con mancuernas y pesas rusas junto a los ventanales" width="1600" height="900" loading="lazy" decoding="async">
+    <div class="wrap estudio-in">
+      <h2 id="t-estudio">Calle la <span>Barca, 3</span> <em>Guadalajara</em></h2>
+      <div class="estudio-txt">
+        <p>Entrenamos con cita previa. Escríbenos antes de venir y buscamos un hueco contigo.</p>
+        <a class="btn btn-claro" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="opiniones" id="opiniones" aria-labelledby="t-opiniones">
+    <div class="wrap opiniones-in">
+      <p class="nota-grande" aria-hidden="true">5,0</p>
+      <div>
+        <p class="estrellas estrellas-grandes" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+        <h2 id="t-opiniones">Así nos valoran <em>en Google</em></h2>
+        <a class="enlace" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer">Leer las 21 reseñas</a>
+      </div>
+    </div>
+  </section>
+
   <section class="contacto" id="contacto" aria-labelledby="t-contacto">
-    <div class="wrap contacto-in">
-      <h2 id="t-contacto"><span>Calle la</span> <span>Barca, 3</span></h2>
-      <div class="contacto-txt">
-        <p>Estamos en Guadalajara (19005) y entrenamos con cita previa. Escríbenos antes de venir y buscamos un hueco contigo.</p>
-        <p class="nota"><a data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer"><b>5,0</b> <span>en Google, con 21 reseñas</span></a></p>
+    <div class="wrap">
+      <h2 id="t-contacto">¿Te animas <em>a empezar?</em></h2>
+      <a class="telefono" href="tel:+34624426058">624 42 60 58</a>
+      <div class="contacto-in">
+        <p>Con cita previa, en Calle la Barca, 3 (19005 Guadalajara). Pregunta por la valoración, su precio y los huecos disponibles.</p>
         <div class="contacto-acc">
-          <a class="btn btn-claro" data-whatsapp href="https://wa.me/34624426058" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
-          <a class="btn btn-linea" href="tel:+34624426058">Llamar al 624 42 60 58</a>
-          <a class="btn btn-linea" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          <a class="btn btn-acento" data-whatsapp href="https://wa.me/34624426058" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+          <a class="btn btn-linea" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Enerfit%2C%20Calle%20la%20Barca%203%2C%2019005%20Guadalajara" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
         </div>
       </div>
     </div>
@@ -162,7 +198,7 @@
   </div>
 </div>
 <button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-controls="chat" aria-expanded="false" aria-label="¿Te ayudamos? Abrir el asistente de Enerfit"><span class="aviso">¿Te ayudamos?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3l5-3h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z" fill="currentColor"/></svg></button>
-<script src="js/datos-gym.js"></script><script src="js/sitio.js"></script><script src="js/barra.js"></script><script src="js/carga.js"></script><script src="js/asistente.js"></script>
+<script src="js/datos-gym.js"></script><script src="js/sitio.js"></script><script src="js/carga.js"></script><script src="js/asistente.js"></script>
 
 </body>
 </html>
